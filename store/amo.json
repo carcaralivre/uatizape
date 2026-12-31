@@ -1,0 +1,22 @@
+{
+  "name": {
+    "en-US": "Uatizape"
+  },
+  "default_locale": "en-US",
+  "summary": {
+    "en-US": "A quieter WhatsApp Web, without the clutter. No notification sound, more conversations on the screen, wa.me links straight to the conversation, and a menu without Calls, Status, Channels, Communities and Meta AI."
+  },
+  "description": {
+    "en-US": "A quieter WhatsApp Web, without the clutter.\n\nFeatures\n- No notification sound: new messages arrive without the tone. Notifications still show, and calls still ring.\n- Conversation list: shorter rows, so more conversations fit on the screen. The archived list too.\n- Narrow windows: with a conversation open, the list shows only the photos and the unread counts. Point at it to open it.\n- Wide windows: messages stop at a comfortable width.\n- Links to a phone number (wa.me) go straight to the conversation, in the WhatsApp tab you already have open, without the page that offers the app.\n- Search: ⌘K (Ctrl+K on Windows and Linux) opens WhatsApp’s own search from anywhere.\n- Less clutter: no Calls, Status, Channels, Communities or Meta AI in the menu, no “Ask Meta AI” buttons and no invitations to download the app.\n\nUsage\n- Everything works by itself on web.whatsapp.com.\n- You can still call from a conversation, and the groups of your communities stay in the list, like the conversations with Meta AI that you already have.\n- A text in a wa.me link only fills the message box. Nothing is sent until you send it.\n\nPrivacy\nNo data leaves the browser. Uatizape doesn’t read, store or send messages or contacts. It is independent and not affiliated with WhatsApp or Meta."
+  },
+  "categories": [
+    "social-communication",
+    "appearance"
+  ],
+  "homepage": {
+    "en-US": "https://github.com/carcaralivre/uatizape"
+  },
+  "version": {
+    "license": "MPL-2.0"
+  }
+}

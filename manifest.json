@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Uatizape",
+  "version": "1.0",
+  "description": "A quieter WhatsApp Web, without the clutter.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "uatizape@local",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "host_permissions": ["https://web.whatsapp.com/*", "https://api.whatsapp.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["page.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "css": ["styles.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://api.whatsapp.com/send*"],
+      "js": ["link.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "background": { "scripts": ["background.js"] },
+  "icons": { "128": "icons/uatizape.png" }
+}

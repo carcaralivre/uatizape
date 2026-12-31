@@ -1,0 +1,104 @@
+/* Calls, Status, Channels and Communities in the menu and the Meta AI button on the
+   start screen, tagged by page.js, and the places in the list which lead to Channels
+   and Meta AI. */
+[data-testid="navbar-primary-section"] > div > div:has([data-uatizape="hide"]),
+[data-testid="intro-panel-empty-state-action-tile-group"] > div:has([data-uatizape="hide"]),
+[data-testid="chat_list_filters_row"] > div:has(> div > span > :is(#channels-filter, #meta-ai-filter)),
+[data-testid="chatlist_channels_migration_banner_wrapper"],
+[data-testid="chatlist-channels-search-footer"] {
+  display: none !important;
+}
+
+/* Shorter rows in the list of conversations and in the archived one. page.js sets
+   their height; without it, none of this applies. */
+:is(#pane-side [role="row"], [data-testid="archived-chatlist"] [role="listitem"])[style*="height: 60px"] {
+  [data-testid="cell-frame-container"] {
+    height: 56px;
+  }
+  :is([style*="--x-height: 48px"], [style*="--x-height: 49px"]) {
+    --x-height: 40px !important;
+    --x-width: 40px !important;
+
+    img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+}
+
+/* In wide windows, conversations keep a width which is comfortable to read.
+   WhatsApp's own limit is 1600px. */
+#main [data-testid="conversation-panel-messages"] > div,
+#main footer > div:has(> [data-testid="compose-box"]) {
+  max-width: 960px !important;
+  margin-inline: auto !important;
+}
+
+/* In narrow windows with an open conversation, the list shows only the photos. It
+   opens over the conversation with the pointer or the keyboard. The archived list, in
+   a drawer over it, does the same. Other drawers need the whole width, as usual. */
+@media (max-width: 900px) {
+  html[dir="ltr"]:is(:not(:has([data-testid="drawer-left"] > div > span > *)), :has([data-testid="archived-drawer"])) {
+    div:has(> #side):has(+ div > #main) {
+      flex: 0 0 73px !important;
+      width: 73px !important;
+      min-width: 0 !important;
+      max-width: none !important;
+
+      > * {
+        box-sizing: border-box;
+        width: 340px;
+        box-shadow: 0 0 12px rgb(0 0 0 / 20%);
+        clip-path: inset(0 -12px 0 0);
+        transition: clip-path .15s .1s, translate .15s .1s;
+      }
+
+      &:not(:hover, :focus-within) {
+        /* The photos in the middle, and only what fits next to them. */
+        > * {
+          translate: -6px;
+          clip-path: inset(0 262px 0 6px);
+        }
+        [data-testid="chatlist-header"] > * > *,
+        [data-testid="chat-list-search-container"] > *,
+        [data-testid="chat_list_filters_row"],
+        [data-testid="chatlist-e2e-message"] {
+          visibility: hidden;
+        }
+        [data-testid="chat-list-search-container"] svg {
+          visibility: visible;
+        }
+      }
+    }
+
+    div:has(> div > #main) {
+      /* The line at the end of the list, where it was. */
+      :is([data-testid="drawer-left"], [data-testid="drawer-middle"]) {
+        border-color: transparent !important;
+      }
+
+      [data-testid="drawer-left"]:has([data-testid="archived-drawer"]) {
+        clip-path: inset(0 -12px 0 0);
+        transition: clip-path .15s .1s, translate .15s .1s;
+
+        &:not(:hover, :focus-within) {
+          translate: -6px;
+          clip-path: inset(0 calc(100% - 79px) 0 6px);
+          /* The title and the explanation above the list. */
+          [data-testid="drawer-title-body"],
+          div:has(+ div + [data-testid="archived-chatlist"]) {
+            visibility: hidden;
+          }
+        }
+      }
+    }
+
+    /* Unread messages, from the end of the row to the photo. */
+    :is(div:has(> #side):has(+ div > #main), div:has(> div > #main) [data-testid="drawer-left"]):not(:hover, :focus-within)
+      [data-testid="cell-frame-secondary"] > [role="gridcell"] [data-testid="icon-unread-count"] {
+      position: absolute;
+      inset-block-start: 2px;
+      inset-inline-start: 36px;
+    }
+  }
+}
